@@ -37,13 +37,14 @@ The system features:
 
 ## 4. MCP Server (`app/mcp_server.py`)
 - Exposed as stdio MCP server `clarity-engine`.
-- Exposes tools: `compose_packet_tool`, `lint_packet_tool`, `register_packet_tool`, `get_packet_tool`, `list_packets_tool`, `diff_packets_tool`, `check_action_tool`.
-- Added **`draft_intent_tool`**: Enables client agents to programmatically draft 2.0 strategic missions conversational wizard style.
+- Exposes 9 tools: `compose_packet_tool`, `lint_packet_tool`, `register_packet_tool`, `get_packet_tool`, `list_packets_tool`, `diff_packets_tool`, `check_action_tool`, `draft_intent_tool`, and legacy `enqueue_packet_tool`.
+- **`draft_intent_tool`**: Enables client agents to programmatically draft 2.0 strategic missions in conversational wizard style.
 
 ---
 
-## 5. Dependencies & Runtime
-- FastAPI, Uvicorn, pytest, mcp.
+## 5. Dependencies, Containerization & Runtime
+- FastAPI (`0.2.0`), Uvicorn, pytest, `mcp`.
 - Local filesystem registry at `packets/registry/` (gitignored).
-- Standard unit tests cover CLI tools, endpoints, schema lint, DevOps diagnosis, MCP tool parity, and UI static assets. All 59 tests are fully green.
+- `Dockerfile` + `docker-compose.yml` run the FastAPI service on port `8010:8000` with `./packets/registry` mounted; host-specific dev overrides (`--reload`, `codejourney-proxy` network) live in gitignored `docker-compose.override.yml`.
+- Standard unit and integration tests cover CLI tools, endpoints, schema lint, DevOps diagnosis, MCP tool parity, and UI static assets. All 59 tests are green (`pytest -q`).
 

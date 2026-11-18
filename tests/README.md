@@ -1,9 +1,8 @@
-# Tests
+# Tests Directory
 
-Unit tests validate the deterministic packet composition and linting behavior defined for Stage 0, and now cover the FastAPI health boundary introduced in Stage-01.1.
+Pytest suite covering CLI tools (`compose_packet.py`, `lint_packet.py`), FastAPI endpoints (`/healthz`, `/intents/draft`, `/packets/*`), 2.0 conversational intake and DevOps route diagnosis, filesystem registry & lineage, MCP server tool parity, and static UI serving.
 
-- `test_compose_packet.py` checks that the compose tool emits stable markdown, normalized manifests, and hashes for the example input.
-- `test_lint_packet.py` ensures linting flags invalid manifests and accepts the documented example.
-- `test_app_health.py` verifies the FastAPI app imports cleanly and that `/healthz` returns the expected payload.
-
-Run `python -m unittest discover -s tests -p 'test_*.py'` from the repository root; tests must pass before advancing Stage-01 work.
+Run from the repository root:
+```bash
+pytest -q
+```

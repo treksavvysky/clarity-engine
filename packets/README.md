@@ -1,7 +1,6 @@
-# Packets Directory (Stage 0)
+# Packets Directory
 
-Reserved for generated Context Packet artifacts. Future conventions:
-- `packets/<context_sha>.md` — rendered packet text
-- `packets/<context_sha>.json` — normalized manifest
+- `examples/` — Committed golden example manifests conforming to `pcp_lite.schema.json`.
+- `registry/` — Runtime content-addressed packet store (`packets/registry/<context_sha>/`), ignored by git.
 
-Do not commit runtime data dumps; only include intentional fixtures or examples aligned with `pcp_lite.schema.json`.
+Do not commit runtime registry data unless explicitly requested.

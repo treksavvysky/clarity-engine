@@ -1,10 +1,9 @@
-# App Directory (Stage-01.3)
+# App Directory
 
-The backend runtime hosts a FastAPI application that exposes deterministic
-transport adapters over the Stage-0 packet tools:
-- `GET /healthz`
-- `POST /packets/compose`
-- `POST /packets/lint`
+Hosts the Clarity Engine runtime:
+- `main.py` — FastAPI HTTP application (`v0.2.0`) exposing `/healthz`, `/intents/draft`, `/packets/*`, `/openapi.json`, `/docs`, and the static browser UI at `/` and `/ui/*`.
+- `registry.py` — Content-addressed filesystem store under `packets/registry/<context_sha>/`.
+- `mcp_server.py` — Host-only stdio MCP server (`python -m app.mcp_server`) exposing 9 Clarity Engine tools.
 
 ## Run locally
 1. Install dependencies from the repository root:
@@ -21,5 +20,4 @@ transport adapters over the Stage-0 packet tools:
    # {"status": "ok"}
    ```
 
-Keep imports side-effect free; no persistence, auth, or outbound calls are
-permitted in this stage.
+Persistence is filesystem-only under `packets/registry/`; no database, auth, or outbound network calls are permitted.
