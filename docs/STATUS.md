@@ -19,7 +19,7 @@ Clarity Engine is a **human-first intent clarifier and strategic mission compile
 
 | Component | Location | Status | Notes |
 |---|---|---|---|
-| **HTTP API** | `app/main.py` | Active (`v0.2.0`) | Serves `/healthz`, `/intents/draft`, `/packets/compose`, `/packets/lint`, `/packets/register`, `/packets`, `/packets/{sha}`, `/packets/{sha}/ancestors`, `/packets/diff`, `/openapi.json`, `/docs`, `/`, and `/ui/*`. |
+| **HTTP API** | `app/main.py` | Active (`v0.2.0`) | Serves `/healthz`, `/intents/draft`, `/packets/compose`, `/packets/lint`, `/packets/register`, `/packets`, `/packets/{sha}`, `/packets/{sha}/ancestors`, `/packets/diff`, `/openapi.json`, `/`, and `/ui/*`. |
 | **Legacy Enqueue** | `app/main.py` | Deprecated | `POST /packets/enqueue` is marked `deprecated=True` in FastAPI/OpenAPI to enforce loop separation from downstream task queues. |
 | **Browser UI** | `ui/index.html` | Active (2.0) | Build-free static UI. Defaults to the 5-question **Intent Capture** wizard, 4-step output card, and **Registered Missions** tab. **Advanced Mode** reveals **Diff**, **Editor**, optional project context/route overrides, and raw JSON manifests. |
 | **MCP Server** | `app/mcp_server.py` | Active (9 tools) | Stdio server exposing `draft_intent_tool`, `compose_packet_tool`, `lint_packet_tool`, `register_packet_tool`, `get_packet_tool`, `list_packets_tool`, `diff_packets_tool`, `check_action_tool`, and legacy `enqueue_packet_tool`. |
@@ -35,7 +35,12 @@ Clarity Engine is a **human-first intent clarifier and strategic mission compile
 
 ---
 
-## 4. Intentional Boundaries (Out of Scope)
+## 4. Known Gaps
+See [HOW_IT_WORKS.md](HOW_IT_WORKS.md#known-gaps). Most important: no authentication, lint is not enforced on write, `desired_output_mode` is ignored, and drafting is rule-based.
+
+---
+
+## 5. Intentional Boundaries (Out of Scope)
 - No database or authentication (filesystem registry only).
 - No task tracking, checklists, execution state, or continuous-improvement loops (PDCA/QRCI).
 - No outbound network callbacks (`callback_url` is transport-only metadata).

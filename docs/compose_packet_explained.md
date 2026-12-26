@@ -21,6 +21,6 @@ Running `python tools/compose_packet.py <manifest>` always writes three artifact
 
 ## Example usage
 ```bash
-python tools/compose_packet.py examples/minimal_manifest.json
+python tools/compose_packet.py packets/examples/context_packet_example.json
 ```
 This leaves `packet.md`, `manifest.json`, and `context_sha` next to wherever you ran the command.

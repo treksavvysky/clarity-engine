@@ -10,6 +10,8 @@ The human role is not to perfectly organize a thought before capture — that de
 
 The best practice is to capture **enough signal** for the system to clarify. The human should not become the compiler. The human should remain the source of intent.
 
+> **Note:** this guide describes good capture habits and the intended direction. The current engine is rule-based: it does not classify intent into the levels or types below. See [HOW_IT_WORKS.md](HOW_IT_WORKS.md#drafting-from-raw-intent).
+
 ---
 
 ## 1. Capture the raw impulse first

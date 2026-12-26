@@ -1,7 +1,7 @@
 # App Directory
 
 Hosts the Clarity Engine runtime:
-- `main.py` — FastAPI HTTP application (`v0.2.0`) exposing `/healthz`, `/intents/draft`, `/packets/*`, `/openapi.json`, `/docs`, and the static browser UI at `/` and `/ui/*`.
+- `main.py` — FastAPI HTTP application (`v0.2.0`) exposing `/healthz`, `/intents/draft`, `/packets/*`, `/openapi.json`, and the static browser UI at `/` and `/ui/*`.
 - `registry.py` — Content-addressed filesystem store under `packets/registry/<context_sha>/`.
 - `mcp_server.py` — Host-only stdio MCP server (`python -m app.mcp_server`) exposing 9 Clarity Engine tools.
 

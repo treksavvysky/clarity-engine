@@ -18,6 +18,9 @@ The system features:
 - `POST /packets/diff` — computes changes between two manifests or registered SHAs.
 - `POST /packets/compose` — compositions endpoint (renders markdown).
 - `POST /packets/lint` — validates manifests against schema.
+- `GET /packets`, `GET /packets/{sha}`, `GET /packets/{sha}/ancestors` — registry listing, retrieval, lineage.
+- `GET /openapi.json` — OpenAPI schema (`/docs` is not served).
+- `GET /`, `/ui/index.html` — static UI.
 - `/packets/enqueue` — (DEPRECATED) JCT-compatible task queue envelope generation.
 
 ---
@@ -30,7 +33,7 @@ The system features:
   - Displays a clean 4-step output card layout.
   - Registry workflow is review-gated: *"Approve & Save to Registry"* is enabled only after drafting.
 - **Advanced Mode (Toggleable):**
-  - Revealing tabs for "Registered Missions", "Diff", and "Editor".
+  - Reveals the "Diff" and "Editor" tabs ("Registered Missions" is always visible).
   - Shows known project context input overrides and raw JSON manifests.
 
 ---
@@ -42,8 +45,16 @@ The system features:
 
 ---
 
-## 5. Dependencies, Containerization & Runtime
-- FastAPI (`0.2.0`), Uvicorn, pytest, `mcp`.
+## 5. Observed Limits
+- Drafting uses keyword matching and string templates; no model is called.
+- `desired_output_mode` is validated and has no effect.
+- `compose`, `register`, and `enqueue` do not lint. Lint does not check `enum` values.
+- No authentication.
+
+---
+
+## 6. Dependencies, Containerization & Runtime
+- Application version `0.2.0`; pinned dependencies in `requirements.txt`: FastAPI, Uvicorn, pytest, `mcp`.
 - Local filesystem registry at `packets/registry/` (gitignored).
 - `Dockerfile` + `docker-compose.yml` run the FastAPI service on port `8010:8000` with `./packets/registry` mounted; host-specific dev overrides (`--reload`, `codejourney-proxy` network) live in gitignored `docker-compose.override.yml`.
 - Standard unit and integration tests cover CLI tools, endpoints, schema lint, DevOps diagnosis, MCP tool parity, and UI static assets. All 59 tests are green (`pytest -q`).
