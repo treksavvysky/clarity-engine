@@ -38,7 +38,7 @@ Example: [`packets/examples/context_packet_example.json`](../packets/examples/co
 - **Normalised form:** `json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False)` plus a newline.
 - **`context_sha`:** SHA-256 of the normalised UTF-8 text. Any change, including list order, gives a new ID.
 - **`packet.md`:** fixed section order. `parent_sha` appears in the header; `callback_url` is not rendered.
-- **Store:** `packets/registry/<sha>/{manifest.json,packet.md}`. Override the root with `CLARITY_REGISTRY_ROOT`. Writing an existing ID does nothing. There is no update or delete.
+- **Store:** `packets/registry/<sha>/{manifest.json,packet.md}`. Override the root with `CLARITY_REGISTRY_ROOT`. An ID that is not 64 lowercase hex characters is treated as unknown. Writing an existing ID does nothing. There is no update or delete.
 
 ## Lint
 
