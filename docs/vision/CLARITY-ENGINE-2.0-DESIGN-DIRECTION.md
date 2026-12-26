@@ -1,5 +1,7 @@
 # Clarity Engine 2.0: Strategic Design Direction
 
+> **Status:** a design direction, not a description of the code. Not yet built: blocking missions for DevOps intents, route-governed grounding and output, `desired_output_mode` behaviour, and `review_required`. See [HOW_IT_WORKS.md](../HOW_IT_WORKS.md#known-gaps).
+
 ## 1. Executive Summary & Doctrine Refinement
 Clarity Engine 2.0 shifts focus from **artifact generation** to **cognitive resolution**. Its core directive is to:
 
